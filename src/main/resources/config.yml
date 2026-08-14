@@ -1,0 +1,19 @@
+language: en-US
+detect-player-locale: true
+
+engine:
+  strict-config: true
+  max-skill-depth: 16
+  max-skill-entries: 256
+  mob-recovery: true
+
+ticks:
+  spawners: 20
+  boss-bars: 5
+
+spawners:
+  activation-range: 32.0
+  persist-state: true
+  orphan-policy: REMOVE
+
+debug: false

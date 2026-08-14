@@ -1,0 +1,11 @@
+command:
+  ee:
+    usage: "<gold>用法: <white>/ee info | reload | validate | mob | skill | spawner | scene"
+    info: "<gold>EntityEngine <white>v%version% <gray>| 生物: <white>%mobs% <gray>| 技能: <white>%skills% <gray>| 生成点: <white>%spawners% <gray>| 场景: <white>%scenes%"
+    reload:
+      success: "<green>已重载 EntityEngine 配置目录。"
+      failed: "<red>重载被拒绝，继续使用之前的配置。"
+    validate:
+      success: "<green>EntityEngine 配置有效。"
+      failed: "<red>EntityEngine 配置验证失败。"
+    not-found: "<red>找不到定义: <white>%id%"

@@ -1,0 +1,28 @@
+KingRageHud:
+  mode: UI
+  distance: 2.5
+  follow-view: true
+  freeze-player: false
+  entities:
+    EncounterTitle:
+      type: TEXT_DISPLAY
+      offset: "0.0,0.55,0.0"
+      properties:
+        text: "Skeleton King"
+        billboard: CENTER
+        background: "#291010"
+        text-shadow: true
+    PhaseStatus:
+      type: TEXT_DISPLAY
+      offset: "0.0,0.35,0.0"
+      properties:
+        text: "Rage"
+        billboard: CENTER
+        background: "#291010"
+    BossStatus:
+      type: TEXT_DISPLAY
+      offset: "0.0,0.15,0.0"
+      properties:
+        text: "Health"
+        billboard: CENTER
+        background: "#291010"

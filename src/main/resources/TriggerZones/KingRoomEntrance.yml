@@ -1,0 +1,21 @@
+KingRoomEntrance:
+  type: POINT
+  world: world
+  point: "0.5,65.0,0.5"
+  radius: 6
+  policy: OCCUPANCY
+  on-enter:
+    - spawner: ee:KingRoom
+      action: enable
+    - spawner: ee:KingRoom
+      action: trigger
+
+CastleInteriorExample:
+  type: CUBOID
+  world: world
+  min: "10000,60,10000"
+  max: "10020,90,10020"
+  policy: EACH_PLAYER
+  on-enter:
+    - spawner: ee:KingRoom
+      action: enable

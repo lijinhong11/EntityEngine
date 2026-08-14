@@ -1,0 +1,15 @@
+KingRoom:
+  mob: SkeletonKing
+  encounter: SkeletonKingEncounter
+  world: world
+  location: "0.5,65.0,0.5,0.0,0.0"
+  radius: 3.0
+  amount: 1
+  max-mobs: 1
+  cooldown: 1200
+  activation-range: 32.0
+  leash-range: 48.0
+  warmup: 100
+  conditions:
+    - "playersinradius{r=32;min=1}"
+    - "time{min=13000;max=23000}"

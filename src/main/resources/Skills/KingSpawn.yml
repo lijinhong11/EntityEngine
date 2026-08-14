@@ -1,0 +1,8 @@
+KingSpawn:
+  cooldown: 0
+  skills:
+    - "message{message=The Skeleton King has awakened!} @playersinradius{r=32}"
+    - "sound{sound=entity.wither.spawn;volume=1.0;pitch=0.8} @self"
+    - "particle{particle=SOUL_FIRE_FLAME;count=40} @self"
+    - "summon{type=TrainingDummy;amount=1;radius=3} @randomlocation{r=3} chance 0.25"
+    - "drop{table=SkeletonKingDrops} @location chance 0.05"

@@ -1,0 +1,8 @@
+SkeletonKingDrops:
+  min-items: 2
+  max-items: 3
+  drops:
+    - "BONE 4-10 1.0"
+    - "GOLD_INGOT 2-5 0.75"
+    - "DIAMOND 1-2 0.2"
+    - "exp 20-40 1.0"

@@ -1,0 +1,168 @@
+CommandDeck:
+  mode: UI
+  distance: 3.0
+  follow-view: true
+  freeze-player: false
+  entities:
+    Header:
+      type: TEXT_DISPLAY
+      offset: "0.0,0.95,0.0"
+      properties:
+        text: "<gold><bold>ENTITY COMMAND DECK</bold></gold>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 260
+        background: "#15191F"
+        text-shadow: true
+        see-through: false
+        scale:
+          x: 1.05
+          y: 1.05
+          z: 1.05
+
+    Status:
+      type: TEXT_DISPLAY
+      offset: "0.0,0.62,0.0"
+      properties:
+        text: "<gray>Select a module</gray>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 280
+        background: transparent
+        text-shadow: true
+        see-through: false
+        scale:
+          x: 0.72
+          y: 0.72
+          z: 0.72
+
+    CastLabel:
+      type: TEXT_DISPLAY
+      offset: "-1.15,0.05,0.0"
+      properties:
+        text: "<red><bold>CAST</bold></red>\n<gray>Fire pulse</gray>\n<dark_gray>Right click</dark_gray>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 120
+        background: "#301518"
+        text-shadow: true
+        see-through: false
+        scale:
+          x: 0.82
+          y: 0.82
+          z: 0.82
+    CastButton:
+      type: INTERACTION
+      offset: "-1.15,0.05,0.0"
+      properties:
+        interact-width: 1.05
+        interact-height: 0.9
+      actions:
+        right-click:
+          - "settext{target=Status;text=<red>Fire pulse deployed</red>}"
+          - "skill{s=PlayerFirePulse}"
+          - "sound{sound=entity.blaze.shoot;volume=0.8;pitch=1.25}"
+        left-click:
+          - "settext{target=Status;text=<gray>CAST executes PlayerFirePulse</gray>}"
+
+    IdentityLabel:
+      type: TEXT_DISPLAY
+      offset: "0.0,0.05,0.0"
+      properties:
+        text: "<aqua><bold>IDENTITY</bold></aqua>\n<gray>Set call sign</gray>\n<dark_gray>Right click</dark_gray>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 120
+        background: "#132A30"
+        text-shadow: true
+        see-through: false
+        scale:
+          x: 0.82
+          y: 0.82
+          z: 0.82
+    IdentityButton:
+      type: INTERACTION
+      offset: "0.0,0.05,0.0"
+      properties:
+        interact-width: 1.05
+        interact-height: 0.9
+      actions:
+        right-click:
+          - "input{var=call-sign;title=<aqua>Call sign</aqua>;label=Enter a short display name}"
+          - "settext{target=Status;text=<aqua>Call sign: <var.call-sign></aqua>}"
+          - "sound{sound=block.amethyst_block.chime;volume=0.65;pitch=1.4}"
+        left-click:
+          - "settext{target=Status;text=<gray>IDENTITY stores a session value</gray>}"
+
+    ScanLabel:
+      type: TEXT_DISPLAY
+      offset: "1.15,0.05,0.0"
+      properties:
+        text: "<green><bold>SCAN</bold></green>\n<gray>Local sweep</gray>\n<dark_gray>Right click</dark_gray>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 120
+        background: "#142B20"
+        text-shadow: true
+        see-through: false
+        scale:
+          x: 0.82
+          y: 0.82
+          z: 0.82
+    ScanButton:
+      type: INTERACTION
+      offset: "1.15,0.05,0.0"
+      properties:
+        interact-width: 1.05
+        interact-height: 0.9
+      actions:
+        right-click:
+          - "settext{target=Status;text=<green>Scan complete: sector stable</green>}"
+          - "particle{particle=END_ROD;count=18}"
+          - "sound{sound=block.beacon.power_select;volume=0.7;pitch=1.6}"
+        left-click:
+          - "settext{target=Status;text=<gray>SCAN emits a private particle sweep</gray>}"
+
+    Hint:
+      type: TEXT_DISPLAY
+      offset: "0.0,-0.62,0.0"
+      properties:
+        text: "<dark_gray>Left click a module for details</dark_gray>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 260
+        background: transparent
+        see-through: false
+        scale:
+          x: 0.62
+          y: 0.62
+          z: 0.62
+
+    CloseLabel:
+      type: TEXT_DISPLAY
+      offset: "0.0,-0.92,0.0"
+      properties:
+        text: "<gray>[ </gray><red><bold>CLOSE</bold></red><gray> ]</gray>"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 120
+        background: "#241416"
+        text-shadow: true
+        see-through: false
+        scale:
+          x: 0.72
+          y: 0.72
+          z: 0.72
+    CloseButton:
+      type: INTERACTION
+      offset: "0.0,-0.92,0.0"
+      properties:
+        interact-width: 0.9
+        interact-height: 0.42
+      actions:
+        right-click:
+          - "sound{sound=ui.button.click;volume=0.7;pitch=0.9}"
+          - "close"
+        left-click:
+          - "sound{sound=ui.button.click;volume=0.7;pitch=0.9}"
+          - "close"

@@ -1,0 +1,23 @@
+SkeletonKingEncounter:
+  mob: SkeletonKing
+  join-radius: 32
+  leave-radius: 36
+  scene-conflict: SKIP
+  phases:
+    Intro:
+      scene: KingIntro
+      on-enter-skills:
+        - KingSpawn
+      next:
+        any:
+          - health-percent-at-most: 70
+    Rage:
+      scene: KingRageHud
+      on-enter-skills:
+        - KingRage
+      next:
+        any:
+          - after-ticks: 600
+          - signal: shield-broken
+    Final:
+      scene: KingFinalHud

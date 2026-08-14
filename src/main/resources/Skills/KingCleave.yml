@@ -1,0 +1,10 @@
+KingCleave:
+  cooldown: 40
+  conditions:
+    - targetexists
+  skills:
+    - "sound{sound=entity.player.attack.sweep;volume=1.0;pitch=0.7} @target"
+    - "particle{particle=SWEEP_ATTACK;count=3} @target"
+    - "damage{amount=8} @target ?distance{max=5}"
+    - "delay{ticks=5}"
+    - "skill{s=KingRage;skill=KingRage} @self chance 0.1"

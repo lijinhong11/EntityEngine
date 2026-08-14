@@ -1,0 +1,31 @@
+SkeletonKing:
+  type: SKELETON
+  display: "Skeleton King"
+  health: 160.0
+  damage: 10.0
+  options:
+    ai: true
+    invincible: false
+    silent: false
+    prevent-other-drops: true
+    always-show-name: true
+  equipment:
+    - "NETHERITE_SWORD HAND"
+    - "GOLDEN_HELMET HEAD"
+    - "CHAINMAIL_CHESTPLATE CHEST"
+    - "CHAINMAIL_LEGGINGS LEGS"
+    - "IRON_BOOTS FEET"
+  boss-bar:
+    enabled: true
+    title: "Skeleton King"
+    color: RED
+    style: SEGMENTED_10
+    range: 40.0
+  drops:
+    - SkeletonKingDrops
+  skills:
+    - "skill{s=KingSpawn} @self ~SPAWN"
+    - "skill{s=KingCleave} @target ~ATTACK chance 0.35 ?targetexists"
+    - "skill{s=KingRage} @self ~DAMAGED chance 0.25 ?healthpercent{below=50}"
+    - "skill{s=KingCleave} @nearestplayer{r=8} ~TIMER:100 ?targetexists"
+    - "skill{s=SceneGreeting} @trigger ~PLAYER_ENTER_RANGE chance 0.5 ?isplayer"

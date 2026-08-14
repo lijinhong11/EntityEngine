@@ -1,0 +1,17 @@
+TrainingDummy:
+  type: ARMOR_STAND
+  display: "Training Dummy"
+  health: 80.0
+  damage: 0.0
+  options:
+    ai: false
+    invincible: false
+    silent: true
+    prevent-other-drops: true
+    always-show-name: true
+  equipment:
+    - "LEATHER_CHESTPLATE CHEST"
+    - "CARVED_PUMPKIN HEAD"
+  skills:
+    - "skill{s=SceneGreeting} @trigger ~INTERACT ?isplayer"
+    - "skill{s=KingRage} @self ~DAMAGED chance 0.1"

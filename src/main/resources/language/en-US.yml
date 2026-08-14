@@ -1,0 +1,11 @@
+command:
+  ee:
+    usage: "<gold>Usage: <white>/ee info | reload | validate | mob | skill | spawner | scene"
+    info: "<gold>EntityEngine <white>v%version% <gray>| mobs: <white>%mobs% <gray>| skills: <white>%skills% <gray>| spawners: <white>%spawners% <gray>| scenes: <white>%scenes%"
+    reload:
+      success: "<green>EntityEngine configuration directories reloaded."
+      failed: "<red>Reload rejected; the previous configuration remains active."
+    validate:
+      success: "<green>EntityEngine configuration is valid."
+      failed: "<red>EntityEngine configuration validation failed."
+    not-found: "<red>Unknown definition: <white>%id%"

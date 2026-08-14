@@ -1,0 +1,11 @@
+name: EntityEngine
+version: ${version}
+main: io.github.lijinhong11.entityengine.EntityEnginePlugin
+api-version: "1.21"
+author: "lijinhong11(mmmjjkx)"
+depend:
+  - CommandAPI
+  - packetevents
+  - MittelLib
+softdepend:
+  - MythicMobs

@@ -1,0 +1,8 @@
+PlayerFirePulse:
+  cooldown: 60
+  skills:
+    - "message{message=Fire pulse released.} @self"
+    - "sound{sound=entity.blaze.shoot;volume=1.0;pitch=1.2} @self"
+    - "particle{particle=FLAME;count=30} @self"
+    - "damage{amount=4} @livinginradius{r=4}"
+    - "potion{type=FIRE_RESISTANCE;duration=80;amplifier=0} @self"

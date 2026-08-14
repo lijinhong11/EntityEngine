@@ -1,0 +1,81 @@
+CharacterMenu:
+  mode: UI
+  distance: 3.5
+  follow-view: false
+  freeze-player: true
+  entities:
+    Title:
+      type: TEXT_DISPLAY
+      offset: "0.0,1.45,0.0"
+      face-player: true
+      properties:
+        text: "Character Menu"
+        billboard: CENTER
+        alignment: CENTER
+        line-width: 180
+        background: transparent
+        text-shadow: true
+        scale:
+          x: 1.2
+          y: 1.2
+          z: 1.2
+    PlayerModel:
+      type: MANNEQUIN
+      offset: "0.0,-0.35,0.0"
+      face-player: true
+      properties:
+        profile: "%player%"
+        posture: STANDING
+        main-hand: RIGHT
+        description: "Current character"
+        immovable: true
+    FireIcon:
+      type: ITEM_DISPLAY
+      offset: "-1.15,0.45,0.0"
+      face-player: true
+      properties:
+        item: BLAZE_POWDER
+        item-display: GUI
+        billboard: CENTER
+        scale:
+          x: 0.8
+          y: 0.8
+          z: 0.8
+    FireButton:
+      type: INTERACTION
+      offset: "-1.15,0.45,0.0"
+      actions:
+        right-click:
+          - "skill{s=PlayerFirePulse}"
+          - "message{message=Fire pulse selected.}"
+        left-click:
+          - "message{message=Use right click to cast the fire pulse.}"
+      properties:
+        interact-width: 0.9
+        interact-height: 0.9
+    AccentBlock:
+      type: BLOCK_DISPLAY
+      offset: "1.15,0.45,0.0"
+      face-player: true
+      properties:
+        block: "minecraft:chiseled_deepslate"
+        billboard: CENTER
+        scale:
+          x: 0.65
+          y: 0.65
+          z: 0.2
+    AccentFrame:
+      type: ITEM_FRAME
+      offset: "1.15,0.45,0.0"
+      face-player: true
+      properties:
+        item: NETHER_STAR
+        facing: SOUTH
+        frame-rotation: 0
+      actions:
+        right-click:
+          - "message{message=Character details are ready.}"
+      behaviors:
+        - trigger: "interval{ticks=200}"
+          actions:
+            - "sound{sound=block.amethyst_block.chime;volume=0.25;pitch=1.4}"

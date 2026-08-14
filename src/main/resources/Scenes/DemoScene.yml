@@ -1,0 +1,74 @@
+DemoScene:
+  mode: WORLD
+  distance: 4.0
+  follow-view: false
+  freeze-player: false
+  entities:
+    DemoText:
+      type: TEXT_DISPLAY
+      offset:
+        x: 0.0
+        y: 2.25
+        z: 3.0
+      face-player: true
+      properties:
+        text: "EntityEngine packet demo"
+        billboard: CENTER
+        background: "#203040"
+        text-shadow: true
+        see-through: false
+    DemoOverlay:
+      type: INTERACTION
+      offset: "0.0,2.25,3.0"
+      actions:
+        right-click:
+          - "message{message=You clicked the packet overlay.}"
+          - "sound{sound=block.note_block.pling;volume=1.0;pitch=1.2}"
+        left-click:
+          - "particle{particle=CRIT;count=12}"
+      behaviors:
+        - trigger: "proximity{range=5;enter=true;leave=false}"
+          actions:
+            - "message{message=Welcome to the packet entity demo.}"
+      properties:
+        interact-width: 2.4
+        interact-height: 0.8
+    DemoItem:
+      type: ITEM_DISPLAY
+      offset: "-1.6,1.0,3.0"
+      face-player: true
+      properties:
+        item: DIAMOND_SWORD
+        item-display: FIXED
+        billboard: CENTER
+    DemoBlock:
+      type: BLOCK_DISPLAY
+      offset: "1.6,1.0,3.0"
+      face-player: true
+      properties:
+        block: "minecraft:emerald_block"
+        billboard: CENTER
+    DemoFrame:
+      type: ITEM_FRAME
+      offset: "0.8,1.0,3.0"
+      face-player: false
+      yaw: 180.0
+      properties:
+        item: DIAMOND
+        facing: SOUTH
+        frame-rotation: 1
+    DemoMannequin:
+      type: MANNEQUIN
+      offset: "0.0,0.0,5.0"
+      face-player: true
+      name: "Packet Guide"
+      properties:
+        profile: "%player%"
+        posture: STANDING
+        description: "Packet-only mannequin"
+        immovable: true
+      actions:
+        right-click:
+          - "skill{s=SceneGreeting}"
+        left-click:
+          - "message{message=The mannequin is packet-only.}"

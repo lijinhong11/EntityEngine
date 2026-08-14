@@ -1,0 +1,8 @@
+KingRage:
+  cooldown: 160
+  skills:
+    - "message{message=The king is enraged!} @playersinradius{r=24}"
+    - "sound{sound=entity.ravager.roar;volume=1.0;pitch=0.9} @self"
+    - "particle{particle=ANGRY_VILLAGER;count=16} @self"
+    - "heal{amount=12} @self"
+    - "potion{type=STRENGTH;duration=120;amplifier=1} @self"
